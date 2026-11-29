@@ -12,20 +12,28 @@ const AlphaPage = lazy(() =>
   })),
 );
 
+const DownloadsPage = lazy(() =>
+  import('./pages/DownloadsPage').then((module) => ({
+    default: module.DownloadsPage,
+  })),
+);
+
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((module) => ({
     default: module.NotFoundPage,
   })),
 );
 
-const routes: Record<string, 'home' | 'alpha'> = {
+const routes: Record<string, 'home' | 'alpha' | 'downloads'> = {
   '/': 'home',
   '/alpha': 'alpha',
+  '/downloads': 'downloads',
 };
 
 const pages = {
   home: <HomePage />,
   alpha: <AlphaPage />,
+  downloads: <DownloadsPage />,
   'not-found': <NotFoundPage />,
 };
 
