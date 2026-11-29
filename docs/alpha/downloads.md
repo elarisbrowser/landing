@@ -43,26 +43,36 @@ and their `.sha256` files have been retrieved and checked.
    unless both checks pass and the outputs match the names in the manifest.
 
 3. Copy those four files into a private bucket, preserving the manifest's
-   versioned object keys. Upload each with S3 SHA-256 checksums enabled so
-   `HeadObject` can verify the stored bytes before the API returns metadata or a
-   signed URL. Example for one file (repeat for all four):
+   versioned object keys. Upload each with a precomputed SHA-256 so S3 can
+   verify the object bytes, and use a single-request `PutObject`: the API
+   requires `ChecksumType=FULL_OBJECT` and a matching `ChecksumSHA256` from
+   `HeadObject`. Example for one file (repeat for all four), using the
+   `sha256Base64` value printed by the verifier:
 
    ```sh
-   aws s3 cp \
-     /tmp/elaris-v0.1.0-alpha.1/Elaris-v0.1.0-alpha.1-macos-arm64.dmg \
-     s3://YOUR_PRIVATE_BUCKET/v0.1.0-alpha.1/Elaris-v0.1.0-alpha.1-macos-arm64.dmg \
+   aws s3api put-object \
+     --bucket YOUR_PRIVATE_BUCKET \
+     --key v0.1.0-alpha.1/Elaris-v0.1.0-alpha.1-macos-arm64.dmg \
+     --body /tmp/elaris-v0.1.0-alpha.1/Elaris-v0.1.0-alpha.1-macos-arm64.dmg \
      --checksum-algorithm SHA256 \
-     --metadata sha256=VERIFIED_LOWERCASE_SHA256
+     --checksum-sha256 VERIFIED_SHA256_BASE64 \
+     --content-type application/x-apple-diskimage
    ```
+
+   `PutObject` is a single-request upload, so it is limited to 5 GB per file.
+   Use a storage provider that returns a full-object SHA-256 from `HeadObject`;
+   the API deliberately fails closed for composite or missing checksums.
 
 4. Fill in `sizeBytes` and `sha256` for all four objects in the versioned
    manifest, change its status to `verified`, and review the diff. Set these
    server-side Vercel environment variables on the Preview environment first:
    `ALPHA_DOWNLOADS_ENABLED=true`, `ALPHA_DOWNLOAD_BUCKET`,
    `ALPHA_DOWNLOAD_REGION`, `ALPHA_DOWNLOAD_ACCESS_KEY_ID`, and
-   `ALPHA_DOWNLOAD_SECRET_ACCESS_KEY`. For an S3-compatible endpoint, also set
-   `ALPHA_DOWNLOAD_ENDPOINT`. Grant the key access only to this bucket and to
-   `HeadObject`/`GetObject`; never grant public bucket access.
+   `ALPHA_DOWNLOAD_SECRET_ACCESS_KEY`. For a compatible endpoint that supports
+   full-object SHA-256 checksums, also set `ALPHA_DOWNLOAD_ENDPOINT`. Grant the
+   key only `s3:GetObject` on the versioned object prefix; never grant public
+   bucket access. For an SSE-KMS bucket, grant the required KMS checksum-read
+   permissions as well.
 
 5. Check the Vercel preview using the exact checks below. Enable production
    variables only after the preview checks pass and the change is reviewed.

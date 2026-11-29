@@ -55,9 +55,13 @@ async function inspectArtifact(fileName) {
     fileName,
     sizeBytes: artifact.size,
     sha256: actualHash,
+    sha256Base64: Buffer.from(actualHash, 'hex').toString('base64'),
     checksumFileName: basename(checksumPath),
     checksumSizeBytes: checksum.size,
     checksumSha256: checksumFileHash,
+    checksumSha256Base64: Buffer.from(checksumFileHash, 'hex').toString(
+      'base64',
+    ),
   };
 }
 

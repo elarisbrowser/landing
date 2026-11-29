@@ -69,6 +69,7 @@ async function objectMatchesManifest(
   );
 
   return (
+    response.ChecksumType === 'FULL_OBJECT' &&
     response.ContentLength === asset.sizeBytes &&
     digestFromS3(response.ChecksumSHA256) === asset.sha256?.toLowerCase()
   );
