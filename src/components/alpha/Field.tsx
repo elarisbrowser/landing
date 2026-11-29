@@ -19,12 +19,12 @@ export function FieldLabel({
   return (
     <Tag
       htmlFor={Tag === 'label' ? htmlFor : undefined}
-      className="flex w-full items-baseline justify-between text-sm text-on-overlay/90"
+      className="flex w-full items-baseline justify-between gap-4 text-sm text-on-overlay"
     >
       {children}
-      {(hint || required) && (
-        <span className="text-xs text-on-overlay-muted">
-          {hint ?? alphaCopy.required}
+      {(hint || !required) && (
+        <span className="text-xs font-light text-on-overlay-muted">
+          {hint ?? alphaCopy.optional}
         </span>
       )}
     </Tag>
@@ -33,6 +33,7 @@ export function FieldLabel({
 
 type TextFieldProps = {
   label: string;
+  hint?: string;
   multiline?: boolean;
   prefix?: string;
 } & ComponentProps<'input'> &
@@ -40,6 +41,7 @@ type TextFieldProps = {
 
 export function TextField({
   label,
+  hint,
   multiline,
   prefix,
   required,
@@ -48,8 +50,8 @@ export function TextField({
 }: TextFieldProps) {
   const id = useId();
   return (
-    <div className="flex flex-col gap-2">
-      <FieldLabel as="label" htmlFor={id} required={required}>
+    <div className="flex flex-col gap-1.5">
+      <FieldLabel as="label" htmlFor={id} required={required} hint={hint}>
         {label}
       </FieldLabel>
       {multiline ? (

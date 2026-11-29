@@ -15,10 +15,9 @@ export type ChoiceQuestion = {
 };
 
 export const alphaCopy = {
-  eyebrow: 'Alpha programme',
   title: 'Test elaris early.',
   description:
-    'We’re opening the alpha to a small group of testers. If selected, we’ll contact you on Discord first. X is optional as a backup if you miss our request.',
+    'The alpha is open to a small group of testers. If you’re selected, we’ll reach out on Discord.',
   submit: 'Apply for alpha',
   submitting: 'Sending application…',
   privacyNotice:
@@ -27,10 +26,17 @@ export const alphaCopy = {
   successBody:
     'Thanks for applying. If selected, look for a Discord friend request and server invite. We’ll use X as a backup if you don’t see the request.',
   error: 'Something went wrong. Please try again.',
-  required: 'Required',
+  optional: 'Optional',
   otherPlaceholder: 'Tell us more',
   backHome: 'Back to home',
   agreementsLabel: 'Before you apply',
+  /** Visual groupings of the form; presentation only. */
+  sections: {
+    contact: 'How we reach you',
+    setup: 'Your setup',
+    testing: 'How you’ll test',
+    agreements: 'Before you apply',
+  },
   /** Subject line of the Formspree notification email. */
   emailSubject: (firstName: string) => `Elaris alpha application: ${firstName}`,
 } as const;
@@ -63,7 +69,8 @@ export const alphaTextFields = {
   },
   xHandle: {
     name: 'xHandle',
-    label: 'X handle (optional)',
+    label: 'X handle',
+    hint: 'Optional backup',
     placeholder: 'elarisbrowser',
     autoComplete: 'off',
   },

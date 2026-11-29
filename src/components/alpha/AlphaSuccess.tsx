@@ -73,7 +73,7 @@ export function AlphaSuccess() {
         rel="noreferrer"
         className="pressable mt-2 rounded-full border border-field-border bg-field px-4 py-2 text-sm text-on-overlay transition-colors hover:bg-overlay"
       >
-        Follow @elarisbrowser on X →
+        Follow @elarisbrowser on X
       </motion.a>
     </div>
   );

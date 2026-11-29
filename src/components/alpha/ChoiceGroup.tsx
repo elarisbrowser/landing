@@ -17,11 +17,11 @@ export function ChoiceGroup({ question }: { question: ChoiceQuestion }) {
     : question.options;
 
   return (
-    <fieldset className="flex flex-col gap-2">
+    <fieldset className="flex flex-col gap-1.5">
       <FieldLabel as="legend" required={question.required} hint={question.hint}>
         {question.label}
       </FieldLabel>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {options.map((option, index) => (
           <label key={option.value} className="alpha-chip pressable">
             <input

@@ -9,41 +9,69 @@ import {
 } from '../../config/alpha';
 import { useAlphaApplication } from '../../hooks/useAlphaApplication';
 import { useMeasuredHeight } from '../../hooks/useMeasuredHeight';
-import { ALPHA_MOTION, Animated, loadDelay } from '../../motion';
+import { ALPHA_MOTION } from '../../motion';
 import { AlphaSuccess } from './AlphaSuccess';
 import { ChoiceGroup } from './ChoiceGroup';
 import { TextField } from './Field';
 
 const { firstName, email, discord, xHandle, notes } = alphaTextFields;
 
-/** Form rows, in order; each one rises in on the page-load stagger. */
-const rows = [
-  <div key="identity" className="grid gap-4 sm:grid-cols-2">
-    <TextField {...firstName} required />
-    <TextField {...email} type="email" required />
-  </div>,
-  <div key="socials" className="grid gap-4 sm:grid-cols-2">
-    <TextField {...discord} required />
-    <TextField {...xHandle} prefix="@" />
-  </div>,
-  <ChoiceGroup key="os" question={alphaQuestions.os} />,
-  <ChoiceGroup key="browser" question={alphaQuestions.currentBrowser} />,
-  <ChoiceGroup key="test" question={alphaQuestions.testFirst} />,
-  <ChoiceGroup key="help" question={alphaQuestions.contribution} />,
-  <TextField key="notes" {...notes} multiline rows={2} />,
-  <fieldset key="agreements" className="alpha-agreements">
-    <legend className="sr-only">{alphaCopy.agreementsLabel}</legend>
-    {alphaAgreements.map((agreement) => (
-      <label key={agreement} className="alpha-check">
-        {/* Unnamed: required to submit, but not sent with the application. */}
-        <input type="checkbox" required />
-        <span>{agreement}</span>
-      </label>
-    ))}
-  </fieldset>,
+/** Titled groups of form rows; the headings are presentation only. */
+const sections = [
+  {
+    key: 'contact',
+    title: alphaCopy.sections.contact,
+    rows: (
+      <>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField {...firstName} required />
+          <TextField {...email} type="email" required />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField {...discord} required />
+          <TextField {...xHandle} prefix="@" />
+        </div>
+      </>
+    ),
+  },
+  {
+    key: 'setup',
+    title: alphaCopy.sections.setup,
+    rows: (
+      <>
+        <ChoiceGroup question={alphaQuestions.os} />
+        <ChoiceGroup question={alphaQuestions.currentBrowser} />
+      </>
+    ),
+  },
+  {
+    key: 'testing',
+    title: alphaCopy.sections.testing,
+    rows: (
+      <>
+        <ChoiceGroup question={alphaQuestions.testFirst} />
+        <ChoiceGroup question={alphaQuestions.contribution} />
+        <TextField {...notes} multiline rows={2} />
+      </>
+    ),
+  },
+  {
+    key: 'agreements',
+    title: alphaCopy.sections.agreements,
+    rows: (
+      <fieldset className="alpha-agreements">
+        <legend className="sr-only">{alphaCopy.agreementsLabel}</legend>
+        {alphaAgreements.map((agreement) => (
+          <label key={agreement} className="alpha-check">
+            {/* Unnamed: required to submit, but not sent with the application. */}
+            <input type="checkbox" required />
+            <span>{agreement}</span>
+          </label>
+        ))}
+      </fieldset>
+    ),
+  },
 ];
-
-const FIRST_ROW_STEP = 4;
 
 export function AlphaForm() {
   const shouldReduceMotion = useReducedMotion();
@@ -90,27 +118,20 @@ export function AlphaForm() {
                   : { opacity: 0, scale: 0.98, filter: 'blur(8px)' }
               }
               transition={ALPHA_MOTION.exit}
-              className="flex origin-top flex-col gap-6"
+              className="flex origin-top flex-col gap-5"
             >
               <fieldset
                 disabled={isSubmitting}
-                className="flex flex-col gap-6 transition-opacity disabled:opacity-60"
+                className="flex flex-col transition-opacity disabled:opacity-60"
               >
-                {rows.map((row, index) => (
-                  <Animated
-                    key={row.key}
-                    preset="rise"
-                    delay={loadDelay(FIRST_ROW_STEP + index)}
-                  >
-                    {row}
-                  </Animated>
+                {sections.map((section) => (
+                  <section key={section.key} className="alpha-section">
+                    <h2 className="alpha-section-title">{section.title}</h2>
+                    {section.rows}
+                  </section>
                 ))}
               </fieldset>
-              <Animated
-                preset="rise"
-                delay={loadDelay(FIRST_ROW_STEP + rows.length)}
-                className="flex flex-col items-stretch gap-3"
-              >
+              <div className="flex flex-col items-stretch gap-3">
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -132,7 +153,7 @@ export function AlphaForm() {
                     </motion.span>
                   </AnimatePresence>
                 </button>
-                <p className="text-center text-xs leading-relaxed text-on-overlay/65">
+                <p className="text-center text-xs leading-relaxed text-on-overlay-muted">
                   {alphaCopy.privacyNotice}
                 </p>
                 {state === 'error' && (
@@ -143,7 +164,7 @@ export function AlphaForm() {
                     {alphaCopy.error}
                   </p>
                 )}
-              </Animated>
+              </div>
             </motion.form>
           )}
         </AnimatePresence>

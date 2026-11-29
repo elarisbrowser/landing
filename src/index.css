@@ -58,6 +58,12 @@
   --color-field: rgb(255 255 255 / 0.06);
   --color-field-border: rgb(255 255 255 / 0.12);
   --color-field-focus: rgb(255 255 255 / 0.4);
+  /* Dense glass for surfaces holding small text over the hero imagery. */
+  --color-panel: rgb(8 10 18 / 0.72);
+  --color-panel-border: rgb(255 255 255 / 0.14);
+  --color-panel-field: rgb(255 255 255 / 0.07);
+  --color-panel-field-border: rgb(255 255 255 / 0.18);
+  --color-panel-muted: rgb(255 255 255 / 0.7);
 
   --shadow-demo:
     0 40px 120px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
@@ -393,25 +399,55 @@ button:not(:disabled):active,
 
 /* Alpha application --------------------------------------------------- */
 .alpha-card {
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-panel-border);
   border-radius: var(--radius-outer-lg);
-  background: var(--color-surface);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  background: var(--color-panel);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+
+  /* Brighter tokens for everything inside the card. */
+  --color-field: var(--color-panel-field);
+  --color-field-border: var(--color-panel-field-border);
+  --color-on-overlay-muted: var(--color-panel-muted);
 }
 
 /* Measured for the card's height animation, so the padding lives here. */
 .alpha-card-content {
   position: relative;
-  padding: 1.5rem;
+  padding: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding: 1.5rem;
+  }
+}
+
+/* Each titled group; a hairline separates it from the one before. */
+.alpha-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-panel-border);
+}
+
+.alpha-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.alpha-section-title {
+  color: var(--color-on-overlay-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .alpha-agreements {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-hairline);
 }
 
 .alpha-success-badge {
@@ -422,8 +458,6 @@ button:not(:disabled):active,
   border-radius: 999px;
   background: var(--color-paper);
   color: var(--color-page);
-  box-shadow: 0 0 32px
-    color-mix(in oklab, var(--color-brand-sky) 45%, transparent);
 }
 
 .alpha-success-badge svg {
