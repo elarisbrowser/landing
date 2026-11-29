@@ -1,4 +1,8 @@
-import type { TargetAndTransition, Transition } from 'motion/react';
+import type {
+  TargetAndTransition,
+  Transition,
+  UseScrollOptions,
+} from 'motion/react';
 
 export interface MotionPreset {
   initial: TargetAndTransition;
@@ -54,4 +58,11 @@ export const ALPHA_MOTION = {
   /** Success content waits for the form to leave and the card to settle. */
   contentDelay: 0.32,
   stagger: 0.06,
+} as const;
+
+/** Roadmap: the rail fills with scroll; stages light up as the fill reaches them. */
+export const ROADMAP_MOTION = {
+  /** Scroll range over which the rail fills (target edge, viewport edge). */
+  offset: ['start 80%', 'end 85%'] as UseScrollOptions['offset'],
+  light: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
 } as const;

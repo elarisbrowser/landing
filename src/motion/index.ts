@@ -6,6 +6,7 @@ export {
   LOAD_STAGGER,
   loadDelay,
   motionPresets,
+  ROADMAP_MOTION,
   SCROLL_EDGE_BLUR,
   SMOOTH_SCROLL,
 } from './presets';

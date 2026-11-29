@@ -11,7 +11,18 @@ export const demo = {
   height: 1542,
 } as const;
 
-export const sponsorsCopy = {
-  label: 'Sponsors',
-  cta: 'Sponsor elaris',
+export const donatorsCopy = {
+  label: 'Backed by our sponsors',
+  cta: 'Donate',
+} as const;
+
+export const roadmap = {
+  title: 'Where elaris is headed',
+  stages: [
+    { name: 'Alpha', note: 'November' },
+    { name: 'Public Beta', note: 'December' },
+    { name: 'Release', note: 'January' },
+  ],
+  /** Index of the stage currently in progress. */
+  current: 0,
 } as const;

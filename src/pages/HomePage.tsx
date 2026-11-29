@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { BuiltByChip } from '../components/BuiltByChip';
+import { Donators } from '../components/Donators';
 import { DemoShowcase } from '../components/sections/DemoShowcase';
-import { Sponsors } from '../components/sections/Sponsors';
+import { Roadmap } from '../components/sections/Roadmap';
 import { hero } from '../config/content';
 import { WAITLIST_SURFACE } from '../constants/waitlist';
 import { Animated, loadDelay } from '../motion';
@@ -60,7 +61,8 @@ export function HomePage() {
         </div>
       </div>
       <DemoShowcase />
-      <Sponsors />
+      <Roadmap />
+      <Donators />
     </div>
   );
 }
