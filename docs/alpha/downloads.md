@@ -88,6 +88,11 @@ re-sign an artifact as part of page promotion.
 
 After opening the PR and receiving its Vercel Preview URL:
 
+If the Preview URL redirects to Vercel Authentication, sign in with an account
+that can access the project before running these checks. A Vercel SSO response
+does not verify the app route, its `X-Robots-Tag` value, or the API behavior.
+Keep deployment protection enabled while testing.
+
 1. Open `<preview-url>/downloads` directly in a new tab. It must render without
    navigating through the homepage, and the URL must not appear in the site's
    navigation or sitemap.
