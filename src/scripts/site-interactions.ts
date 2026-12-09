@@ -22,9 +22,9 @@ window.addEventListener("scroll", () => {
 
 const INTRO = {
 	enterScale: 0.92, // scale the centred planet grows from
-	enterMs: 500,
-	holdMs: 300, // how long the planet rests in the centre before flying
-	flightMs: 1300,
+	enterMs: 450,
+	holdMs: 250, // how long the planet rests in the centre before flying
+	flightMs: 1200,
 	easing: "cubic-bezier(0.23, 1, 0.32, 1)", // enter easing
 	flightEasing: [0.55, 0, 0.15, 1] as const, // gentle lift-off, long settle
 	arc: 0.32, // how far the path bows sideways, as a fraction of its length
