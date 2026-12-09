@@ -1,0 +1,20 @@
+<form class="waitlist" id="waitlist">
+	<button class="waitlist-trigger" id="waitlist-trigger" type="button" aria-expanded="false" aria-controls="waitlist-email">
+		Join the waitlist
+		<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M6 18 18 6" />
+			<path d="M8 6h10v10" />
+		</svg>
+	</button>
+	<div class="waitlist-entry" id="waitlist-entry" hidden>
+		<label class="visually-hidden" for="waitlist-email">Your email address</label>
+		<input id="waitlist-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required />
+		<button class="waitlist-submit" type="submit" aria-label="Submit email">
+			<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M6 18 18 6" />
+				<path d="M8 6h10v10" />
+			</svg>
+		</button>
+	</div>
+	<div class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" hidden></div>
+</form>

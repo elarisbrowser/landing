@@ -1,4 +1,8 @@
 ---
+import "allo-font";
+import "../styles/global.css";
+import SiteNav from "../components/SiteNav.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
 ---
 
 <html lang="en">
@@ -8,9 +12,25 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="theme-color" content="#f8f8f6" />
+		<meta name="description" content="An independent, open-source browser powered by Ladybird." />
+		<title>Elaris Browser</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<SiteNav />
+		<main class="landing" id="top">
+			<section class="hero" aria-labelledby="hero-title">
+				<h1 class="hero-title" id="hero-title">The web you know, built on something new.</h1>
+				<WaitlistForm />
+			</section>
+			<div class="browser-showcase" aria-label="Elaris browser screenshot">
+				<img src="/brand/elaris-browser.png" alt="Elaris browser window showing its tab layout and a webpage." />
+			</div>
+			<p class="hero-description" id="about">An independent, open-source browser powered by Ladybird.</p>
+		</main>
+		<script src="../scripts/site-interactions.ts"></script>
 	</body>
 </html>
