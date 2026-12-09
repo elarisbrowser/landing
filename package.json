@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
     "allo-font": "^1.2.4",
     "astro": "^7.4.14",
     "motion": "^15.0.2",
