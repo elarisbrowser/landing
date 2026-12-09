@@ -25,9 +25,9 @@ export const NAV_LINKS = [
 ];
 
 export const FOOTER_LINKS = [
-	{ label: "About", href: SITE_LINKS.about },
-	{ label: "Apply for alpha", href: SITE_LINKS.alpha },
-	{ label: "Changelog", href: SITE_LINKS.changelog },
+	{ label: "About Elaris", href: SITE_LINKS.about },
+	{ label: "Alpha access", href: SITE_LINKS.alpha },
+	{ label: "Release notes", href: SITE_LINKS.changelog },
 	{ label: "GitHub", href: SITE_LINKS.github },
 	{ label: "X", href: SITE_LINKS.social },
 ];
