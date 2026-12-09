@@ -1,0 +1,51 @@
+---
+import "allo-font";
+import "../styles/global.css";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Play the one-time opening animation (home page only). */
+	intro?: boolean;
+}
+
+const {
+	title = "Elaris Browser",
+	description = "An independent, open-source browser powered by Ladybird.",
+	intro = false,
+} = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<script is:inline>
+			document.documentElement.classList.add("js");
+			history.scrollRestoration = "manual";
+			scrollTo({ top: 0, left: 0, behavior: "instant" });
+		</script>
+		{intro && (
+			<script is:inline>
+				if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.referrer.startsWith(location.origin)) document.documentElement.classList.add("intro-running");
+			</script>
+		)}
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#f8f8f6" />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<SiteNav />
+		<slot />
+		<SiteFooter />
+		<script src="../scripts/site-interactions.ts"></script>
+	</body>
+</html>

@@ -1,0 +1,33 @@
+---
+
+const links = [
+	{ label: "About", href: "/#about" },
+	{ label: "Apply for alpha", href: "/alpha" },
+	{ label: "Changelog", href: "/changelog" },
+	{ label: "GitHub", href: "https://github.com/elarisbrowser/elaris" },
+	{ label: "X", href: "https://x.com/theo_slat" },
+];
+
+const legalLinks = [{ label: "Privacy policy", href: "/privacy" }];
+---
+
+<footer class="site-footer" data-reveal>
+	<div class="footer-inner">
+		<div class="footer-top">
+			<nav class="footer-nav" aria-label="Footer">
+				{links.map((link) => (
+					<a class="footer-link" href={link.href}>{link.label}</a>
+				))}
+			</nav>
+		</div>
+
+		<div class="footer-wordmark" aria-hidden="true">elaris</div>
+
+		<div class="footer-bottom">
+			<p>© {new Date().getFullYear()} Elaris. All rights reserved.</p>
+			<nav class="footer-nav" aria-label="Legal">
+				{legalLinks.map((link) => <a class="footer-link" href={link.href}>{link.label}</a>)}
+			</nav>
+		</div>
+	</div>
+</footer>

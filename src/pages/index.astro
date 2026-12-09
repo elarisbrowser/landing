@@ -1,36 +1,55 @@
 ---
-import "allo-font";
-import "../styles/global.css";
-import SiteNav from "../components/SiteNav.astro";
-import WaitlistForm from "../components/WaitlistForm.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import arrowUpRight from "../assets/icons/arrow-up-right.svg?raw";
+const features = [
+	{ title: "Independent", body: "Elaris isn't a reskin of Chromium or WebKit. It runs on a new engine, with no one else's roadmap attached." },
+	{ title: "Open source", body: "Every line is public on GitHub. Read it, build it, and send a fix." },
+	{ title: "Familiar", body: "Tabs, pages and the habits you already have. The web you know, without the baggage." },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#f8f8f6" />
-		<meta name="description" content="An independent, open-source browser powered by Ladybird." />
-		<title>Elaris Browser</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-	</head>
-	<body>
-		<SiteNav />
-		<main class="landing" id="top">
+<BaseLayout intro>
+	<main class="landing" id="top">
 			<section class="hero" aria-labelledby="hero-title">
 				<h1 class="hero-title" id="hero-title">The web you know, built on something new.</h1>
-				<WaitlistForm />
+				<p class="hero-description">An independent, open-source browser powered by Ladybird.</p>
+				<div class="hero-cta">
+					<a class="alpha-link" href="/alpha">Apply for alpha <span class="icon-slot" set:html={arrowUpRight} /></a>
+				</div>
 			</section>
 			<div class="browser-showcase" aria-label="Elaris browser screenshot">
 				<img src="/brand/elaris-browser.png" alt="Elaris browser window showing its tab layout and a webpage." />
 			</div>
-			<p class="hero-description" id="about">An independent, open-source browser powered by Ladybird.</p>
+
+			<section class="section" id="about" aria-labelledby="about-title">
+				<h2 class="section-title" data-reveal id="about-title">Why Elaris</h2>
+				<ul class="feature-grid">
+					{features.map((feature, index) => (
+						<li class="feature-card" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+							<h3>{feature.title}</h3>
+							<p>{feature.body}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="section engine" aria-labelledby="engine-title">
+				<h2 class="section-title" data-reveal id="engine-title">Powered by Ladybird.</h2>
+				<div class="engine-body" data-reveal style="--reveal-delay: 100ms">
+					<p>Ladybird is a web engine written from scratch. Elaris puts a familiar browser on top of it, so the pages you visit every day run on something genuinely new.</p>
+					<div class="engine-links">
+						<a class="pill-link" href="https://ladybird.org">About Ladybird <span class="icon-slot" set:html={arrowUpRight} /></a>
+						<a class="pill-link" href="https://github.com/elarisbrowser/elaris">Elaris on GitHub <span class="icon-slot" set:html={arrowUpRight} /></a>
+					</div>
+				</div>
+			</section>
+
+			<section class="cta" id="alpha" aria-labelledby="cta-title" data-reveal>
+				<h2 class="section-title" id="cta-title">Be first to try it.</h2>
+				<p>Alpha applications are open. Apply to get early access.</p>
+				<div class="cta-actions">
+					<a class="alpha-link" href="/alpha">Apply for alpha <span class="icon-slot" set:html={arrowUpRight} /></a>
+				</div>
+			</section>
 		</main>
-		<script src="../scripts/site-interactions.ts"></script>
-	</body>
-</html>
+</BaseLayout>

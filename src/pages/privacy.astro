@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const contactEmail = "info@elarisbrowser.com";
+const updated = "9 December 2026";
+
+const sections = [
+	{
+		title: "What we collect",
+		body: [
+			"This website collects only what you choose to send us. If you apply for the alpha we receive your name, Discord username, the browser and operating system you use, and your answers about why you're interested and how you'd like to help.",
+			"We don't use advertising trackers or sell your data.",
+		],
+	},
+	{
+		title: "How we use it",
+		body: [
+			"We use this information to contact you about the Elaris alpha, to choose and onboard testers and to send occasional updates about the project. We don't use it for anything else.",
+		],
+	},
+	{
+		title: "Who processes it",
+		body: [
+			"Form submissions are handled by Formspark (submit-form.com), which receives them on our behalf and forwards them to us. Their handling of data is covered by their own privacy policy.",
+		],
+	},
+	{
+		title: "How long we keep it",
+		body: [
+			"We keep submissions for as long as the alpha is running, then delete them. You can ask us to delete your information at any time.",
+		],
+	},
+	{
+		title: "Your rights",
+		body: [
+			`You can ask to see, correct or delete the information we hold about you by emailing <a href="mailto:${contactEmail}">${contactEmail}</a>.`,
+		],
+	},
+	{
+		title: "Changes",
+		body: ["If we change this policy we'll update the date above."],
+	},
+];
+---
+
+<BaseLayout title="Privacy policy · Elaris Browser" description="How the Elaris website handles your information.">
+	<main class="landing legal-page" id="top">
+		<header class="legal-intro">
+			<h1 class="hero-title">Privacy policy</h1>
+			<p class="legal-updated">Last updated {updated}</p>
+		</header>
+
+		<div class="legal-body">
+			{sections.map((section) => (
+				<section>
+					<h2>{section.title}</h2>
+					{section.body.map((paragraph) => <p set:html={paragraph} />)}
+				</section>
+			))}
+		</div>
+	</main>
+</BaseLayout>

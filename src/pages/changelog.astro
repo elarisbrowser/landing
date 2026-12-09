@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { RELEASES_URL } from "../config/site";
+
+interface Entry {
+	version: string;
+	date: Date;
+	title?: string;
+	prerelease: boolean;
+	url?: string;
+	html?: string;
+	Content?: Awaited<ReturnType<typeof render>>["Content"];
+}
+
+const manual = await Promise.all(
+	(await getCollection("changelog")).map(async (entry): Promise<Entry> => {
+		const { Content } = await render(entry);
+		return { ...entry.data, Content };
+	}),
+);
+
+const github: Entry[] = (await getCollection("releases")).map((entry) => ({
+	...entry.data,
+	html: entry.rendered?.html ?? "",
+}));
+
+const manualVersions = new Set(manual.map((entry) => entry.version));
+const entries = [
+	...manual,
+	...github.filter((entry) => !manualVersions.has(entry.version)),
+].sort((a, b) => b.date.getTime() - a.date.getTime());
+
+const formatDate = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<BaseLayout title="Changelog · Elaris Browser" description="What's new in each version of Elaris.">
+	<main class="landing changelog-page" id="top">
+		<header class="changelog-intro">
+			<h1 class="hero-title">Changelog</h1>
+			<p>What's new in each version of Elaris.</p>
+		</header>
+
+		<div class="changelog">
+			{entries.length === 0 && <p class="changelog-empty">No releases yet. <a href={RELEASES_URL}>Follow releases on GitHub</a>.</p>}
+			{entries.map((entry) => {
+				const { Content } = entry;
+				return (
+					<article class="changelog-entry" id={`v${entry.version}`}>
+						<header>
+							<h2>
+								<a href={`#v${entry.version}`}>{entry.version}</a>
+								{entry.prerelease && <span class="changelog-tag">Pre-release</span>}
+							</h2>
+							<time datetime={entry.date.toISOString()}>{formatDate(entry.date)}</time>
+						</header>
+						<div class="prose">
+							{entry.title && <p class="changelog-title">{entry.title}</p>}
+							{Content ? <Content /> : <Fragment set:html={entry.html ?? ""} />}
+						</div>
+					</article>
+				);
+			})}
+		</div>
+	</main>
+</BaseLayout>

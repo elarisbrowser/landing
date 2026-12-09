@@ -1,43 +1,48 @@
-# Astro Starter Kit: Minimal
+# Elaris landing
 
-```sh
-pnpm create astro@latest -- --template minimal
+Astro site. `pnpm dev` to run, `pnpm build` to build.
+
+## Changelog (`/changelog`)
+
+Entries come from two sources, merged and sorted newest first:
+
+1. **GitHub Releases** of `elarisbrowser/elaris` (set in `src/config/site.ts`), fetched at build time.
+   Drafts are skipped. Publish a release and rebuild the site; nothing else to edit.
+2. **Manual entries**: add a Markdown file to `src/content/changelog/`, e.g. `0.2.0.md`:
+
+   ```md
+   ---
+   version: "0.2.0"
+   date: 2026-12-20
+   title: Optional headline
+   prerelease: false
+   ---
+
+   ### Added
+   - Notes in plain Markdown
+   ```
+
+   A manual entry replaces the GitHub release with the same version, so you can rewrite any release's notes.
+
+### Automating rebuilds
+
+The site is static, so new releases appear after a rebuild. `.github/workflows/rebuild-on-release.yml`
+calls a deploy hook (secret `DEPLOY_HOOK_URL`) daily and on demand. For instant updates, add this to a
+workflow in the `elaris` repo, using a token that can access this repo:
+
+```yaml
+on:
+  release:
+    types: [published, edited]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl -X POST -H "Authorization: Bearer ${{ secrets.LANDING_DISPATCH_TOKEN }}"
+          -H "Accept: application/vnd.github+json"
+          https://api.github.com/repos/elarisbrowser/landing/dispatches
+          -d '{"event_type":"release-published"}'
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Optional: set `GITHUB_TOKEN` in the build environment to avoid GitHub API rate limits.
