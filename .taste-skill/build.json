@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:4321/",
+ "root": null,
+ "kind": "software",
+ "category": "web browser",
+ "primary": "Download Elaris",
+ "rounds": 3,
+ "start": "2026-12-09T10:53:20.002Z",
+ "by": "gate.mjs --start"
+}
