@@ -2,6 +2,10 @@ export const GITHUB_REPO = "elarisbrowser/elaris";
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 export const RELEASES_URL = `${GITHUB_URL}/releases`;
 export const CONTACT_EMAIL = "info@elarisbrowser.com";
+export const SITE_URL = "https://www.elarisbrowser.com";
+export const SITE_NAME = "Elaris Browser";
+export const SITE_DESCRIPTION =
+	"Elaris is an independent, open-source web browser built on Ladybird, a web engine written from scratch.";
 
 export const SITE_LINKS = {
 	home: "/",

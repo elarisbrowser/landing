@@ -4,27 +4,67 @@ import "../styles/global.css";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import IntroBootstrap from "../components/IntroBootstrap.astro";
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../config/site";
 
 interface Props {
 	title?: string;
 	description?: string;
+	noindex?: boolean;
 	/** Play the one-time opening animation (home page only). */
 	intro?: boolean;
 }
 
 const {
-	title = "Elaris Browser",
-	description = "An independent, open-source browser powered by Ladybird.",
+	title = SITE_NAME,
+	description = SITE_DESCRIPTION,
+	noindex = false,
 	intro = false,
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).href;
+const socialImage = new URL("/brand/elaris-browser.png", SITE_URL).href;
+const structuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": `${SITE_URL}/#organization`,
+			name: SITE_NAME,
+			url: `${SITE_URL}/`,
+			email: "info@elarisbrowser.com",
+			sameAs: [GITHUB_URL],
+		},
+		{
+			"@type": "WebSite",
+			"@id": `${SITE_URL}/#website`,
+			name: SITE_NAME,
+			url: `${SITE_URL}/`,
+			publisher: { "@id": `${SITE_URL}/#organization` },
+		},
+	],
+}).replace(/</g, "\\u003c");
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={socialImage} />
+		<meta property="og:image:alt" content="Elaris Browser running on a desktop." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImage} />
+		<script type="application/ld+json" set:html={structuredData} />
 		<script is:inline>
 			document.documentElement.classList.add("js");
 			history.scrollRestoration = "manual";
@@ -33,7 +73,6 @@ const {
 		{intro && <IntroBootstrap />}
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#f8f8f6" />
-		<meta name="description" content={description} />
 		<title>{title}</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
