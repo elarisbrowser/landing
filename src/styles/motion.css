@@ -1,0 +1,32 @@
+/* Reveal on scroll; only hidden when JS can reveal it again. */
+html.js [data-reveal] {
+	opacity: 0;
+	filter: blur(6px);
+	transform: translateY(12px);
+	transition: opacity 650ms var(--ease-out), filter 650ms var(--ease-out), transform 650ms var(--ease-out);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal].is-visible { opacity: 1; filter: none; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+	html.js [data-reveal] { filter: none; transform: none; }
+	.brand-mark, .site-header nav a {
+		animation-name: content-arrive-gentle;
+		animation-duration: 350ms;
+	}
+	.application > * { animation-name: content-arrive-gentle; }
+	.chip input:checked + span { animation: none; }
+	.reveal-row { transition: none; }
+	.application-success:not([hidden]) .success-check-draw { stroke-dashoffset: 0; animation: none; }
+	.hero-title, .hero .hero-cta, .browser-showcase, .hero-description {
+		animation-duration: 500ms;
+		animation-name: content-arrive-gentle;
+	}
+}
+
+@keyframes content-arrive-gentle {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}

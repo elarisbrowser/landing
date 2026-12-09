@@ -3,6 +3,7 @@ import "allo-font";
 import "../styles/global.css";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import IntroBootstrap from "../components/IntroBootstrap.astro";
 
 interface Props {
 	title?: string;
@@ -29,11 +30,7 @@ const {
 			history.scrollRestoration = "manual";
 			scrollTo({ top: 0, left: 0, behavior: "instant" });
 		</script>
-		{intro && (
-			<script is:inline>
-				if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.referrer.startsWith(location.origin)) document.documentElement.classList.add("intro-running");
-			</script>
-		)}
+		{intro && <IntroBootstrap />}
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#f8f8f6" />
 		<meta name="description" content={description} />

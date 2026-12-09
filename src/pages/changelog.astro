@@ -2,36 +2,21 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { RELEASES_URL } from "../config/site";
-
-interface Entry {
-	version: string;
-	date: Date;
-	title?: string;
-	prerelease: boolean;
-	url?: string;
-	html?: string;
-	Content?: Awaited<ReturnType<typeof render>>["Content"];
-}
+import { formatChangelogDate, mergeChangelogEntries, type ChangelogEntry } from "../features/changelog/entries";
 
 const manual = await Promise.all(
-	(await getCollection("changelog")).map(async (entry): Promise<Entry> => {
+	(await getCollection("changelog")).map(async (entry): Promise<ChangelogEntry> => {
 		const { Content } = await render(entry);
 		return { ...entry.data, Content };
 	}),
 );
 
-const github: Entry[] = (await getCollection("releases")).map((entry) => ({
+const releases: ChangelogEntry[] = (await getCollection("releases")).map((entry) => ({
 	...entry.data,
 	html: entry.rendered?.html ?? "",
 }));
 
-const manualVersions = new Set(manual.map((entry) => entry.version));
-const entries = [
-	...manual,
-	...github.filter((entry) => !manualVersions.has(entry.version)),
-].sort((a, b) => b.date.getTime() - a.date.getTime());
-
-const formatDate = (date: Date) => date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const entries = mergeChangelogEntries(manual, releases);
 ---
 
 <BaseLayout title="Changelog · Elaris Browser" description="What's new in each version of Elaris.">
@@ -52,7 +37,7 @@ const formatDate = (date: Date) => date.toLocaleDateString("en-GB", { day: "nume
 								<a href={`#v${entry.version}`}>{entry.version}</a>
 								{entry.prerelease && <span class="changelog-tag">Pre-release</span>}
 							</h2>
-							<time datetime={entry.date.toISOString()}>{formatDate(entry.date)}</time>
+						<time datetime={entry.date.toISOString()}>{formatChangelogDate(entry.date)}</time>
 						</header>
 						<div class="prose">
 							{entry.title && <p class="changelog-title">{entry.title}</p>}

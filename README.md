@@ -2,6 +2,19 @@
 
 Astro site. `pnpm dev` to run, `pnpm build` to build.
 
+## Source structure
+
+| Path | Responsibility |
+| --- | --- |
+| `src/components/` | Shared Astro shell and small visual components. |
+| `src/features/` | Page-specific UI and domain logic, grouped by feature. |
+| `src/scripts/hooks/` | Browser behavior attached to page elements; each initializer exits when its feature is absent. |
+| `src/content/loaders/` | Build-time sources used by Astro content collections. |
+| `src/styles/` | Design tokens and feature styles; `global.css` imports them in cascade order. |
+| `src/config/site.ts` | Shared site URLs and navigation links. |
+
+The client entry point is `src/scripts/site-interactions.ts`. Keep DOM behavior in a focused hook and call it from that entry point. Changelog fetch and display rules live with the changelog feature; collection schemas stay in `src/content.config.ts`.
+
 ## Changelog (`/changelog`)
 
 Entries come from two sources, merged and sorted newest first:
@@ -46,3 +59,7 @@ jobs:
 ```
 
 Optional: set `GITHUB_TOKEN` in the build environment to avoid GitHub API rate limits.
+
+## License
+
+This repository is licensed under the GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE).

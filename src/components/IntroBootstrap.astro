@@ -1,0 +1,8 @@
+---
+---
+
+<script is:inline>
+	if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.referrer.startsWith(location.origin)) {
+		document.documentElement.classList.add("intro-running");
+	}
+</script>

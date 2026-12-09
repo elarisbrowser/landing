@@ -1,0 +1,70 @@
+.site-footer {
+	--footer-wordmark-color: #dcdcd8; /* flat neutral grey */
+	--footer-wordmark-ratio: 1.9; /* wordmark width per 1em of font size */
+	--footer-wordmark-scale: 0.78; /* share of the content width the wordmark fills */
+	--footer-wordmark-max: 17rem; /* caps footer height on wide screens */
+	--footer-gap: clamp(1.5rem, 3vw, 2.5rem);
+	padding: 3rem 0 1.5rem;
+	margin-top: 2rem;
+	overflow: hidden;
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+
+.footer-inner {
+	width: min(100% - 96px, 1440px); /* matches .landing */
+	margin-inline: auto;
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: var(--footer-gap);
+}
+
+.footer-top,
+.footer-bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.75rem 2rem;
+}
+
+.footer-bottom p { margin: 0; }
+
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+
+.footer-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	color: var(--muted);
+	transition: color 160ms ease;
+}
+.footer-link:hover { color: var(--ink); }
+.footer-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+
+/* Sized from .footer-inner (a size container) so the wordmark scales with the content width up to a cap. */
+.footer-wordmark {
+	width: 100%;
+	font-family: "Allo", sans-serif;
+	font-size: min(calc(100cqw * var(--footer-wordmark-scale) / var(--footer-wordmark-ratio)), var(--footer-wordmark-max));
+	line-height: 0.82;
+	letter-spacing: -0.04em;
+	text-transform: lowercase;
+	white-space: nowrap;
+	text-align: center;
+	color: var(--footer-wordmark-color);
+	user-select: none;
+	text-box: trim-end text alphabetic;
+}
+
+/* Floating navbar steps aside while the footer is on screen. */
+.site-header { transition: opacity 250ms ease, transform 250ms var(--ease-out); }
+.site-header.is-hidden { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+
+html.js .site-footer[data-reveal] { opacity: 1; filter: none; transform: none; }
+
+@media (max-width: 760px) {
+	.footer-inner { width: calc(100% - 40px); }
+	.footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
+}

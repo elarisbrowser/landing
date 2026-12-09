@@ -1,16 +1,15 @@
 ---
 import planetMark from "../assets/monotone-planet.svg?url";
+import { NAV_LINKS, SITE_LINKS } from "../config/site";
 ---
 
 <header class="site-header">
-	<a class="brand-mark" href="/#top" aria-label="Elaris home">
+	<a class="brand-mark" href={`${SITE_LINKS.home}#top`} aria-label="Elaris home">
 		<img src={planetMark} alt="" />
 		<span>elaris</span>
 	</a>
 	<nav aria-label="Main navigation">
 		<span class="gooey-highlight" aria-hidden="true"><span></span></span>
-		<a href="/#about">About</a>
-		<a href="/changelog">Changelog</a>
-		<a href="https://github.com/elarisbrowser/elaris">GitHub</a>
+		{NAV_LINKS.map((link) => <a href={link.href}>{link.label}</a>)}
 	</nav>
 </header>

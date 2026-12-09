@@ -1,0 +1,16 @@
+---
+const features = [
+	{ title: "Independent", body: "Elaris isn't a reskin of Chromium or WebKit. It runs on a new engine, with no one else's roadmap attached." },
+	{ title: "Open source", body: "Every line is public on GitHub. Read it, build it, and send a fix." },
+	{ title: "Familiar", body: "Tabs, pages and the habits you already have. The web you know, without the baggage." },
+];
+---
+
+<ul class="feature-grid">
+	{features.map((feature, index) => (
+		<li class="feature-card" data-reveal style={`--reveal-delay: ${index * 80}ms`}>
+			<h3>{feature.title}</h3>
+			<p>{feature.body}</p>
+		</li>
+	))}
+</ul>

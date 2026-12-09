@@ -1,0 +1,151 @@
+.site-header {
+	width: max-content;
+	max-width: calc(100% - 32px);
+	min-height: 48px;
+	position: sticky;
+	top: 24px;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 24px auto 0;
+	padding: 4px;
+	border: 0;
+	border-radius: 24px;
+	background-color: var(--header-bg);
+	backdrop-filter: blur(12px);
+}
+
+.site-header { animation: header-arrive 420ms var(--ease-out) both; }
+
+.brand-mark { animation: brand-pill-arrive 420ms var(--ease-out) both; }
+
+.brand-mark span,
+.site-header nav a {
+	animation: nav-arrive 560ms var(--ease-out) both;
+}
+
+.site-header nav a:nth-of-type(1) { animation-delay: 90ms; }
+.site-header nav a:nth-of-type(2) { animation-delay: 160ms; }
+.site-header nav a:nth-of-type(3) { animation-delay: 230ms; }
+
+/* Opening sequence: icon flight (intro-running) -> navbar build (intro-nav) -> page content (intro-complete).
+   The real navbar icon is the thing that flies, so there is no handoff to snap. */
+html.intro-running .site-header,
+html.intro-running .brand-mark,
+html.intro-running .brand-mark span,
+html.intro-running .site-header nav a,
+html.intro-nav .hero-title,
+html.intro-nav .hero .hero-cta,
+html.intro-nav .browser-showcase,
+html.intro-nav .hero-description,
+html.intro-running .hero-title,
+html.intro-running .hero .hero-cta,
+html.intro-running .browser-showcase,
+html.intro-running .hero-description { animation: none; }
+
+html.intro-running .site-header { background-color: transparent; backdrop-filter: none; }
+html.intro-running .brand-mark { background-color: transparent; }
+html.intro-running .brand-mark span,
+html.intro-running .site-header nav a,
+html.intro-nav .hero-title,
+html.intro-nav .hero .hero-cta,
+html.intro-nav .browser-showcase,
+html.intro-nav .hero-description,
+html.intro-running .hero-title,
+html.intro-running .hero .hero-cta,
+html.intro-running .browser-showcase,
+html.intro-running .hero-description { opacity: 0; }
+html.intro-running .brand-mark img { opacity: 0; will-change: transform; }
+
+@keyframes header-arrive {
+	from { background-color: transparent; }
+	to { background-color: var(--header-bg); }
+}
+
+@keyframes brand-pill-arrive {
+	from { background-color: transparent; }
+	to { background-color: var(--brand-pill); }
+}
+
+@keyframes nav-arrive {
+	from { opacity: 0; filter: blur(5px); transform: translateY(7px); }
+	to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.brand-mark {
+	min-width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.45rem;
+	flex: 0 0 auto;
+	border-radius: 20px;
+	background-color: var(--brand-pill);
+	padding: 0 0.75rem;
+	color: var(--ink);
+	font-family: "Allo", sans-serif;
+	font-size: 1rem;
+	letter-spacing: 0.01em;
+	text-decoration: none;
+}
+
+.brand-mark img {
+	width: 1.35rem;
+	height: 1.35rem;
+	flex: 0 0 auto;
+	object-fit: contain;
+}
+
+.site-header nav {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	padding-left: 0;
+	padding-right: 10px;
+}
+
+.gooey-highlight {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 40px;
+	width: 0;
+	border-radius: 999px;
+	opacity: 0;
+	pointer-events: none;
+	transform-origin: center;
+}
+
+.gooey-highlight span {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 40px;
+	width: 100%;
+	border-radius: 999px;
+	background: #e9e9e6;
+}
+
+.site-header nav a {
+	position: relative;
+	z-index: 1;
+	min-height: 40px;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	color: var(--ink);
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+@media (max-width: 760px) {
+	.site-header { min-height: 48px; gap: 0.75rem; margin-top: 24px; padding: 4px; }
+	.brand-mark { height: 40px; border-radius: 20px; padding-inline: 0.65rem; font-size: 0.9375rem; }
+	.brand-mark img { width: 1.25rem; height: 1.25rem; }
+	.site-header nav { gap: 0.75rem; padding-left: 0; }
+	.site-header nav a { font-size: 0.75rem; }
+}
