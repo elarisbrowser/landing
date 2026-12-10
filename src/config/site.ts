@@ -12,6 +12,7 @@ export const SITE_LINKS = {
 	about: "/#about",
 	alpha: "/alpha",
 	changelog: "/changelog",
+	downloads: "/downloads",
 	privacy: "/privacy",
 	github: GITHUB_URL,
 	contact: `mailto:${CONTACT_EMAIL}`,
@@ -20,12 +21,14 @@ export const SITE_LINKS = {
 
 export const NAV_LINKS = [
 	{ label: "About", href: SITE_LINKS.about },
+	{ label: "Downloads", href: SITE_LINKS.downloads },
 	{ label: "Changelog", href: SITE_LINKS.changelog },
 	{ label: "GitHub", href: SITE_LINKS.github },
 ];
 
 export const FOOTER_LINKS = [
 	{ label: "About Elaris", href: SITE_LINKS.about },
+	{ label: "Downloads", href: SITE_LINKS.downloads },
 	{ label: "Alpha access", href: SITE_LINKS.alpha },
 	{ label: "Release notes", href: SITE_LINKS.changelog },
 	{ label: "GitHub", href: SITE_LINKS.github },

@@ -60,6 +60,18 @@ jobs:
 
 Optional: set `GITHUB_TOKEN` in the build environment to avoid GitHub API rate limits.
 
+## Public downloads (`/downloads`)
+
+The static build reads the **public** Elaris GitHub Releases list without credentials and
+shows the newest complete immutable release in each channel (stable and public beta).
+Each version must include the Apple Silicon DMG, x86-64 and ARM64 AppImages, and their
+matching `.sha256` files at the official versioned URLs. Drafts, alpha, canary, and
+incomplete releases have no download links. On API errors the page builds an unavailable
+state rather than guessing download URLs.
+
+The same release-triggered deploy hook above refreshes both the changelog and downloads.
+Binary assets remain on GitHub Releases. Run `pnpm test` for release-selection fixtures.
+
 ## License
 
 This repository is licensed under the GNU Affero General Public License v3.0 only. See [LICENSE](LICENSE).

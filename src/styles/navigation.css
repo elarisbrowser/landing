@@ -29,6 +29,7 @@
 .site-header nav a:nth-of-type(1) { animation-delay: 90ms; }
 .site-header nav a:nth-of-type(2) { animation-delay: 160ms; }
 .site-header nav a:nth-of-type(3) { animation-delay: 230ms; }
+.site-header nav a:nth-of-type(4) { animation-delay: 300ms; }
 
 /* Opening sequence: icon flight (intro-running) -> navbar build (intro-nav) -> page content (intro-complete).
    The real navbar icon is the thing that flies, so there is no handoff to snap. */
@@ -148,4 +149,9 @@ html.intro-running .brand-mark img { opacity: 0; will-change: transform; }
 	.brand-mark img { width: 1.25rem; height: 1.25rem; }
 	.site-header nav { gap: 0.75rem; padding-left: 0; }
 	.site-header nav a { font-size: 0.75rem; }
+}
+
+@media (max-width: 380px) {
+	.brand-mark span { display: none; }
+	.site-header nav { gap: 0.625rem; }
 }
