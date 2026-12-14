@@ -26,15 +26,16 @@ export const NAV_LINKS = [
 	{ label: "GitHub", href: SITE_LINKS.github },
 ];
 
-export const FOOTER_LINKS = [
-	{ label: "About Elaris", href: SITE_LINKS.about },
-	{ label: "Downloads", href: SITE_LINKS.downloads },
-	{ label: "Alpha access", href: SITE_LINKS.alpha },
-	{ label: "Release notes", href: SITE_LINKS.changelog },
-	{ label: "GitHub", href: SITE_LINKS.github },
-	{ label: "X", href: SITE_LINKS.social },
-];
+export const FOOTER_WORDMARK = "elaris";
+export const FOOTER_CREDIT = "Built on Ladybird. Independent and open source.";
 
-export const LEGAL_LINKS = [
-	{ label: "Privacy policy", href: SITE_LINKS.privacy },
+/** Footer "tabs". `path` is what the footer address bar types out on hover. */
+export const FOOTER_TABS = [
+	{ label: "About", href: SITE_LINKS.about, path: "/about" },
+	{ label: "Downloads", href: SITE_LINKS.downloads, path: "/downloads" },
+	{ label: "Alpha", href: SITE_LINKS.alpha, path: "/alpha" },
+	{ label: "Changelog", href: SITE_LINKS.changelog, path: "/changelog" },
+	{ label: "GitHub", href: SITE_LINKS.github, path: `github.com/${GITHUB_REPO}`, external: true },
+	{ label: "X", href: SITE_LINKS.social, path: "x.com/theo_slat", external: true },
+	{ label: "Privacy", href: SITE_LINKS.privacy, path: "/privacy" },
 ];

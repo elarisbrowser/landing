@@ -1,32 +1,40 @@
 ---
-import { FOOTER_LINKS, LEGAL_LINKS } from "../config/site";
+import planetMark from "../assets/monotone-planet.svg?url";
+import ArrowIcon from "./ArrowIcon.astro";
+import { FOOTER_CREDIT, FOOTER_TABS, FOOTER_WORDMARK, SITE_NAME, SITE_URL } from "../config/site";
+
+const host = new URL(SITE_URL).host.replace(/^www\./, "");
 ---
 
 <footer class="site-footer" data-reveal>
     <div class="footer-inner">
-        <div class="footer-top">
-            <nav class="footer-nav" aria-label="Footer">
-                {FOOTER_LINKS.map((link) => (
-                    <a class="footer-link" href={link.href}>
-                        {link.label}
-                    </a>
-                ))}
-            </nav>
-        </div>
+        <div class="footer-window">
+            <div class="footer-chrome">
+                <nav class="footer-tabs" aria-label="Footer">
+                    {FOOTER_TABS.map((tab) => (
+                        <a class="footer-tab" href={tab.href} data-path={tab.path}>
+                            {tab.label}
+                            {tab.external && <ArrowIcon />}
+                        </a>
+                    ))}
+                </nav>
 
-        <div class="footer-wordmark" aria-hidden="true">
-            elaris
+                <div class="footer-address" aria-hidden="true">
+                    <img src={planetMark} alt="" />
+                    <span class="footer-address-host" data-host={host}>{host}</span><span class="footer-address-path"></span><span class="footer-caret"></span>
+                </div>
+            </div>
+
+            <div class="footer-wordmark" aria-label={SITE_NAME}>
+                {[...FOOTER_WORDMARK].map((letter, index) => (
+                    <span class="footer-letter" style={`--i:${index}`} aria-hidden="true">{letter}</span>
+                ))}
+            </div>
         </div>
 
         <div class="footer-bottom">
-            <p>© {new Date().getFullYear()} Elaris. All rights reserved.</p>
-            <nav class="footer-nav" aria-label="Legal">
-                {LEGAL_LINKS.map((link) => (
-                    <a class="footer-link" href={link.href}>
-                        {link.label}
-                    </a>
-                ))}
-            </nav>
+            <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+            <span>{FOOTER_CREDIT}</span>
         </div>
     </div>
 </footer>

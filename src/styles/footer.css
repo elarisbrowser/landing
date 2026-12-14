@@ -1,61 +1,122 @@
 .site-footer {
-	--footer-wordmark-color: #dcdcd8; /* flat neutral grey */
+	--footer-surface: var(--brand-pill);
+	--footer-surface-raised: var(--paper);
+	--footer-rule: var(--line);
+	--footer-text: var(--muted);
+	--footer-text-strong: var(--ink);
+	--footer-radius: calc(var(--radius-card) + 8px);
 	--footer-wordmark-ratio: 1.9; /* wordmark width per 1em of font size */
-	--footer-wordmark-scale: 0.78; /* share of the content width the wordmark fills */
-	--footer-wordmark-max: 17rem; /* caps footer height on wide screens */
-	--footer-gap: clamp(1.5rem, 3vw, 2.5rem);
-	padding: 3rem 0 1.5rem;
-	margin-top: 2rem;
-	overflow: hidden;
-	color: var(--muted);
-	font-size: 0.875rem;
+	--footer-wordmark-fill: 0.78; /* share of the window width the wordmark fills */
+	--footer-wordmark-color: var(--line);
+	--footer-wordmark-hover: color-mix(in srgb, var(--footer-text) 45%, transparent);
+	--footer-letter-lift: -0.07em;
+	--footer-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	margin-top: var(--section-space);
+	padding-bottom: 1.5rem;
+	color: var(--footer-text);
+	font-size: 0.9375rem;
 }
 
 .footer-inner {
 	width: min(100% - 96px, 1440px); /* matches .landing */
 	margin-inline: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+/* The footer is a tiny browser window. */
+.footer-window {
 	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
-	gap: var(--footer-gap);
+	gap: clamp(1.5rem, 4vw, 3rem);
+	padding: 0.75rem 0.75rem 0;
+	overflow: hidden;
+	border-radius: var(--footer-radius);
+	background: var(--footer-surface);
 }
 
-.footer-top,
-.footer-bottom {
+.footer-chrome {
+	position: relative;
+	z-index: 1; /* keeps tabs hoverable above the oversized wordmark boxes */
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap;
-	gap: 0.75rem 2rem;
+	gap: 0.5rem 1rem;
 }
 
-.footer-bottom p { margin: 0; }
+.footer-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
 
-.footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
-
-.footer-link {
+.footer-tab {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.25rem;
-	color: var(--muted);
-	transition: color 160ms ease;
+	min-height: 36px;
+	padding: 0 0.9rem;
+	border-radius: 999px;
+	color: var(--footer-text);
+	transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
-.footer-link:hover { color: var(--ink); }
-.footer-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.footer-tab:hover,
+.footer-tab:focus-visible { background: var(--footer-surface-raised); color: var(--footer-text-strong); }
+.footer-tab:active { transform: scale(0.97); }
+.footer-tab:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.footer-tab .icon-slot { display: inline-flex; width: 0.75em; opacity: 0.5; }
+.footer-tab .icon-slot svg { width: 100%; height: auto; }
 
-/* Sized from .footer-inner (a size container) so the wordmark scales with the content width up to a cap. */
-.footer-wordmark {
-	width: 100%;
-	font-family: "Allo", sans-serif;
-	font-size: min(calc(100cqw * var(--footer-wordmark-scale) / var(--footer-wordmark-ratio)), var(--footer-wordmark-max));
-	line-height: 0.82;
-	letter-spacing: -0.04em;
-	text-transform: lowercase;
+.footer-address {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 1rem 0 0.5rem;
+	border-radius: 999px;
+	background: var(--footer-surface-raised);
+	color: var(--footer-text-strong);
+	font-size: 0.875rem;
 	white-space: nowrap;
-	text-align: center;
+}
+.footer-address img { width: 1.5rem; height: auto; margin-right: 0.5rem; }
+.footer-address-host { opacity: 0.55; }
+
+.footer-caret {
+	width: 1px;
+	height: 1em;
+	margin-left: 1px;
+	background: currentColor;
+	animation: footer-caret 1.1s steps(1) infinite;
+}
+@keyframes footer-caret { 50% { opacity: 0; } }
+
+/* Sized from the window (a size container) so it fills the width up to a cap. */
+.footer-wordmark {
+	display: flex;
+	justify-content: center;
+	font-family: "Allo", sans-serif;
+	font-size: calc(100cqw * var(--footer-wordmark-fill) / var(--footer-wordmark-ratio));
+	line-height: 0.8;
+	letter-spacing: -0.04em;
 	color: var(--footer-wordmark-color);
 	user-select: none;
 	text-box: trim-end text alphabetic;
+	padding-bottom: 0.04em;
+}
+
+.footer-letter {
+	display: inline-block;
+	transition: transform 420ms var(--footer-spring), color 300ms ease;
+	transition-delay: calc(var(--i) * 12ms);
+}
+.footer-letter:hover { color: var(--footer-wordmark-hover); transform: translateY(var(--footer-letter-lift)) rotate(-2deg); transition-duration: 160ms; transition-delay: 0ms; }
+
+.footer-bottom {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem;
+	padding-inline: 0.75rem;
+	font-size: 0.8125rem;
 }
 
 /* Floating navbar steps aside while the footer is on screen. */
@@ -66,5 +127,10 @@ html.js .site-footer[data-reveal] { opacity: 1; filter: none; transform: none; }
 
 @media (max-width: 760px) {
 	.footer-inner { width: calc(100% - 40px); }
-	.footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; }
+	.footer-address { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.footer-letter, .footer-tab { transition: none; }
+	.footer-caret { animation: none; }
 }
